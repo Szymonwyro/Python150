@@ -13,8 +13,8 @@ from __future__ import annotations
 
 
 def reverse_words(s: str) -> str:
-    # TODO
-    pass
+    words = " ".join(s.split()[::-1])
+    return words
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
