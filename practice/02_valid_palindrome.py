@@ -12,8 +12,12 @@ from __future__ import annotations
 
 
 def is_palindrome(s: str) -> bool:
-    # TODO
-    pass
+    cleaned = "".join(char for char in s if char.isalnum())
+    reversed = cleaned[::-1]
+    if cleaned.lower() == reversed.lower():
+        return True
+    else:
+        return False
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
