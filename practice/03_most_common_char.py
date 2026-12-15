@@ -14,8 +14,13 @@ from __future__ import annotations
 
 
 def most_common_char(s: str) -> str:
-    # TODO
-    pass
+    seen = {}
+    if s =="":
+        return ""
+    else:
+        for char in s:
+            seen[char] = seen.get(char, 0) + 1
+        return max(seen, key=seen.get)
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
