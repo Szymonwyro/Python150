@@ -14,8 +14,14 @@ from __future__ import annotations
 
 
 def flatten(nested: list) -> list[int]:
-    # TODO
-    pass
+    result = []
+    for item in nested:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+
+    return result
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
