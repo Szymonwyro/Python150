@@ -12,9 +12,11 @@ from __future__ import annotations
 
 
 def chunk(items: list, size: int) -> list[list]:
-    # TODO
-    pass
-
+    result = []
+    for i in range(0, len(items), size):
+        result.append(items[i:i+size])
+        
+    return result
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
 def check(fn):
