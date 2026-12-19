@@ -12,9 +12,12 @@ from __future__ import annotations
 
 
 def merge_sum(dicts: list[dict[str, int]]) -> dict[str, int]:
-    # TODO
-    pass
+    result = {}
+    for d in dicts:
+        for key, value in d.items():
+            result[key] = result.get(key, 0) + value
 
+    return result
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
 def check(fn):
