@@ -12,8 +12,11 @@ from __future__ import annotations
 
 
 def group_by_length(words: list[str]) -> dict[int, list[str]]:
-    # TODO
-    pass
+    groups = {}
+    for item in sorted(words):
+        groups.setdefault(len(item), []).append(item)
+
+    return groups
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
