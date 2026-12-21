@@ -12,16 +12,38 @@ only. decode(encode(s)) == s must always hold.
 Hint: itertools.groupby is worth knowing about.
 """
 from __future__ import annotations
-
-
-def encode(s: str) -> str:
-    # TODO
-    pass
+from itertools import groupby
 
 
 def decode(s: str) -> str:
-    # TODO
-    pass
+
+    result = ""
+    count = 0
+
+    for is_digit, group in groupby(s, key=str.isdigit):
+        text = "".join(group)
+
+        if is_digit:
+            count = int(text)
+        else:
+            result += text * count
+
+    return result
+
+
+def encode(s: str) -> str:
+
+    result = ""
+
+    for char, group in groupby(s):
+        count = 0
+        for _ in group:
+            count += 1
+        result += str(count)
+        result += char
+    return result
+
+
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
