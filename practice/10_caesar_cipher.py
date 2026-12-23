@@ -13,8 +13,19 @@ from __future__ import annotations
 
 
 def caesar(text: str, k: int) -> str:
-    # TODO
-    pass
+
+    result = ""
+
+    for char in text:
+        if char.isalpha():
+            base = ord('A') if char.isupper() else ord('a')
+            shifted = (ord(char) - base + k) % 26 + base
+            result += chr(shifted)
+
+        else:
+            result += char
+
+    return result
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
