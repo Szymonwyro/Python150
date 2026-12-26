@@ -17,8 +17,8 @@ from __future__ import annotations
 
 
 def transpose(matrix: list[list[int]]) -> list[list[int]]:
-    # TODO
-    pass
+    transposed_lists = [list(row) for row in zip(*matrix)]
+    return transposed_lists
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
