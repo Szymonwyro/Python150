@@ -14,8 +14,21 @@ from __future__ import annotations
 
 
 def is_valid(s: str) -> bool:
-    # TODO
-    pass
+    bracket_map = {")": "(", "]" : "[", "}": "{"}
+    stack = []
+
+    for char in s:
+
+        if char in bracket_map: # checks closing brackets
+            top = stack.pop() if stack else '#'
+
+            if bracket_map[char] != top:
+                return False
+            
+        else:
+            stack.append(char)
+
+    return not stack
 
 
 # ---- tests: leave these alone, run `python3 this_file.py` -------------------
